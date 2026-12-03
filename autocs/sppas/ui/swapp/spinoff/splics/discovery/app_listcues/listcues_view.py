@@ -178,6 +178,24 @@ class splicsListCueSView(swappBaseView):
 
     # -----------------------------------------------------------------------
 
+    def populate_body_nav(self, *args, **kwargs):
+        """Override. Populate the `<nav>` body section with the items of this app only.
+
+        The whole method is overridden, not its hook: the base view of SPPAS
+        writes there the sections of its own apps -- the look of the page,
+        the Dashboard, the Journal and the Help -- before the hook. This app
+        is served by other websites too, where none of them stands.
+
+        """
+        self._htree.body_nav.add_attribute("id", "nav-content")
+        self._htree.body_nav.add_attribute("name", "nav-content")
+        self._htree.body_nav.add_attribute("class", "nav-wexa")
+        self._htree.body_nav.add_attribute("class", "side")
+        self._htree.body_nav.add_attribute("class", "collapsible")
+        self._populate_body_nav(*args, **kwargs)
+
+    # -----------------------------------------------------------------------
+
     def _populate_body_nav(self, *args, **kwargs):
         """Override. Populate the `<nav>` body section."""
         _s = TagNode(self._htree.body_nav.identifier, None, "section")
